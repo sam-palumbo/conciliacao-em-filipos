@@ -387,19 +387,39 @@ h2{font:600 84px/1.1 var(--display);letter-spacing:.02em}
 .stairs .st b{display:block;font:500 26px var(--mono);color:var(--terra2);letter-spacing:.2em;margin-bottom:18px}
 
 /* nível: caráter x padrões humanos */
-.levels{position:relative;height:560px;margin-top:20px}
-.levels .lvl{position:absolute;left:0;right:0;height:0;border-top:3px solid}
-.levels .lvl span{position:absolute;right:0;top:-62px;font:600 40px var(--display);letter-spacing:.1em}
-.levels .god span{right:auto;left:0}
-.levels .god{top:40px;border-color:var(--gold);transition:top 2s var(--ease),border-color 1.2s;box-shadow:0 0 40px rgba(221,179,95,.5)}
-.levels .god span{color:var(--gold)}
-.levels .man{top:470px;border-color:rgba(242,232,213,.35);border-top-style:dashed}
-.levels .man span{color:var(--muted)}
-.levels.down .god{top:470px;border-color:var(--terra);box-shadow:0 0 40px rgba(203,106,64,.5)}
-.levels.down .god span{color:var(--terra2)}
-.levels .arrow{position:absolute;left:46%;top:90px;font:700 60px var(--display);color:var(--terra2);opacity:0;transition:opacity .6s,top 2s var(--ease)}
-.levels.down .arrow{opacity:1;top:330px}
-.levels .say{position:absolute;left:0;top:150px;max-width:1300px;font:600 64px/1.18 var(--serif)}
+/* lei: tábuas → rebaixar → espelho */
+#nivel .law{position:relative;flex:1;display:grid;grid-template-columns:1fr 640px;gap:90px;align-items:center}
+#nivel .sayc{position:relative;height:460px}
+#nivel .say{position:absolute;left:0;right:0;top:50%;translate:0 -50%;font:600 64px/1.2 var(--serif)}
+#nivel .say.cur .late{animation:fadeonly 1.2s var(--ease) 2.2s both}
+.lawart{width:640px;height:700px;overflow:visible}
+.lawart .lines,.lawart .tabs,.lawart .arr,.lawart .mirror{transition:opacity .9s var(--ease)}
+.lawart .lgod{stroke:var(--gold);stroke-width:3;filter:drop-shadow(0 0 10px rgba(221,179,95,.6))}
+.lawart .lman{stroke:rgba(242,232,213,.35);stroke-width:3;stroke-dasharray:14 10}
+.lawart .tgod,.lawart .tman{font:600 30px var(--display);letter-spacing:.12em}
+.lawart .tgod{fill:var(--gold)} .lawart .tman{fill:var(--muted)}
+.lawart .tabs{transition:transform 2.2s var(--ease),opacity .9s var(--ease)}
+.lawart .tabs path{fill:rgba(221,179,95,.07);stroke:var(--gold);stroke-width:3;transition:stroke 1.6s,fill 1.6s}
+.lawart .tabs text{fill:var(--gold);font:600 26px var(--display);text-anchor:middle;transition:fill 1.6s}
+.lawart .tabs{filter:drop-shadow(0 0 18px rgba(221,179,95,.35))}
+.law.down .lawart .tabs{transform:translateY(250px);filter:none}
+.law.down .lawart .tabs path{stroke:var(--terra2);fill:rgba(203,106,64,.05)}
+.law.down .lawart .tabs text{fill:var(--terra2)}
+.lawart .arr{opacity:0;stroke:var(--terra2);stroke-width:3;fill:none}
+.law.down .lawart .arr{opacity:1;transition-delay:.4s}
+.lawart .mirror{opacity:0}
+.law.mirror .lawart .lines,.law.mirror .lawart .tabs{opacity:0}
+.law.mirror .lawart .mirror{opacity:1;transition-delay:.3s}
+.lawart .mframe{fill:url(#glass);stroke:var(--gold);stroke-width:6}
+.lawart .minner{fill:none;stroke:rgba(221,179,95,.4);stroke-width:1.5}
+.lawart .who{fill:rgba(242,232,213,.18)}
+.lawart .dirt ellipse{fill:#2E2014;opacity:.95}
+.lawart .shine{stroke:rgba(255,255,255,.14);stroke-width:6;stroke-linecap:round;fill:none}
+.lawart .glow{opacity:0}
+.law.mirror .lawart .dirt{animation:clean 1.6s var(--ease) 2.2s both}
+.law.mirror .lawart .glow{animation:fadeonly 1.6s var(--ease) 2.2s both}
+@keyframes clean{to{opacity:0}}
+
 
 /* aposentadoria */
 .ret{position:relative;height:640px;margin-top:10px}
@@ -754,13 +774,44 @@ h2{font:600 84px/1.1 var(--display);letter-spacing:.02em}
   <!-- 38. rebaixar -->
   <section class="slide" id="nivel" data-steps="2">
     <div class="kicker rv">A lei é o caráter de Deus</div>
-    <div class="levels">
-      <div class="lvl god"><span>Caráter de Deus</span></div>
-      <div class="lvl man"><span>Padrões humanos</span></div>
-      <div class="arrow">↓</div>
-      <div class="say" data-only="0">Um padrão perfeito — que não foi feito por seres humanos.</div>
-      <div class="say" data-only="1">Achar que cumprimos a lei pela nossa força é <span style="color:var(--terra2)">rebaixar o caráter de Deus aos padrões humanos.</span></div>
-      <div class="say" data-only="2">A lei é um espelho: mostra a sujeira, mas não lava o rosto. <span class="hl">Quem nos limpa é Cristo.</span></div>
+    <div class="law">
+      <div class="sayc">
+        <div class="say" data-only="0">Um padrão perfeito — que não foi feito por seres humanos.</div>
+        <div class="say" data-only="1">Achar que cumprimos a lei pela nossa força é <span style="color:var(--terra2)">rebaixar o caráter de Deus aos padrões humanos.</span></div>
+        <div class="say" data-only="2">A lei é um espelho: mostra a sujeira, mas não lava o rosto. <span class="hl late">Quem nos limpa é Cristo.</span></div>
+      </div>
+      <svg class="lawart" viewBox="0 0 700 760">
+        <defs>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B3B42"/><stop offset=".45" stop-color="#16232A"/><stop offset=".55" stop-color="#22333B"/><stop offset="1" stop-color="#0E171B"/></linearGradient>
+          <filter id="smudge" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+          <radialGradient id="cleanlight"><stop offset="0" stop-color="#F3D9A0" stop-opacity=".6"/><stop offset="1" stop-color="#DDB35F" stop-opacity="0"/></radialGradient>
+          <clipPath id="mclip"><ellipse cx="350" cy="380" rx="184" ry="254"/></clipPath>
+        </defs>
+        <g class="lines">
+          <text class="tgod" x="0" y="80">CARÁTER DE DEUS</text>
+          <line class="lgod" x1="0" y1="110" x2="700" y2="110"/>
+          <line class="lman" x1="0" y1="660" x2="700" y2="660"/>
+          <text class="tman" x="700" y="712" text-anchor="end">PADRÕES HUMANOS</text>
+        </g>
+        <g class="tabs"><g transform="translate(182 140)">
+          <path d="M0 260V80A80 80 0 0 1 160 80V260Z"/><path d="M176 260V80A80 80 0 0 1 336 80V260Z"/>
+          <text x="80" y="95">I</text><text x="80" y="130">II</text><text x="80" y="165">III</text><text x="80" y="200">IV</text><text x="80" y="235">V</text><text x="256" y="95">VI</text><text x="256" y="130">VII</text><text x="256" y="165">VIII</text><text x="256" y="200">IX</text><text x="256" y="235">X</text>
+        </g></g>
+        <g class="arr"><line x1="640" y1="190" x2="640" y2="600"/><path d="M622 576 L640 606 L658 576"/></g>
+        <g class="mirror">
+          <ellipse class="mframe" cx="350" cy="380" rx="200" ry="270"/>
+          <g clip-path="url(#mclip)">
+            <ellipse class="glow" cx="350" cy="360" rx="220" ry="290" fill="url(#cleanlight)"/>
+            <g class="who"><circle cx="350" cy="320" r="74"/><path d="M200 640 Q200 440 350 440 Q500 440 500 640 Z"/></g>
+            <g class="dirt" filter="url(#smudge)">
+              <ellipse cx="318" cy="300" rx="28" ry="18"/><ellipse cx="388" cy="338" rx="22" ry="14"/><ellipse cx="348" cy="372" rx="30" ry="12"/>
+              <ellipse cx="292" cy="490" rx="36" ry="20"/><ellipse cx="412" cy="520" rx="30" ry="16"/><ellipse cx="362" cy="258" rx="18" ry="12"/>
+            </g>
+            <path class="shine" d="M222 260 Q240 200 280 160"/>
+          </g>
+          <ellipse class="minner" cx="350" cy="380" rx="184" ry="254"/>
+        </g>
+      </svg>
     </div>
   </section>
 
@@ -1164,7 +1215,11 @@ hooks.cruz = st => {
 };
 
 /* ---------- NÍVEL ---------- */
-hooks.nivel = st => document.querySelector('#nivel .levels').classList.toggle('down', st === 1);
+hooks.nivel = st => {
+  const l = document.querySelector('#nivel .law');
+  l.classList.toggle('down', st === 1);
+  l.classList.toggle('mirror', st === 2);
+};
 
 /* ---------- APOSENTADORIA ---------- */
 (() => {
