@@ -438,6 +438,28 @@ h2{font:600 84px/1.1 var(--display);letter-spacing:.02em}
 .ret .bubble{position:absolute;left:0;top:0;font:600 italic 64px var(--serif);background:rgba(242,232,213,.07);border:1px solid rgba(242,232,213,.25);padding:26px 44px;border-radius:40px 40px 40px 6px}
 .ret .ans{position:absolute;left:0;right:0;top:430px;text-align:center;font:600 60px var(--serif);white-space:nowrap}
 .ret .ans b{color:var(--gold);font:700 96px var(--display)}
+/* linha do tempo profética */
+.pro{position:relative;height:560px;margin-top:10px}
+.pro .bar{position:absolute;left:80px;right:80px;top:270px;height:10px;background:rgba(242,232,213,.14);border-radius:5px}
+.pro .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--terra),var(--gold));border-radius:5px;transition:width 2.6s var(--ease)}
+.pro.go .fill{width:calc(300% / 7)}
+.pro .ev{position:absolute;top:5px;left:calc(var(--x) * 100% / 7);width:0;height:0}
+.pro .ev[data-on].on{transition-delay:calc(var(--x) * 160ms)}
+.pro .ev .d{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--parch);transition:scale .8s var(--ease),background .8s,box-shadow .8s}
+.pro .ev .tk{position:absolute;left:-1px;width:2px;height:46px;background:rgba(242,232,213,.3)}
+.pro .ev.up .tk{bottom:18px}.pro .ev.dn .tk{top:18px}
+.pro .ev .lb{position:absolute;left:0;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.pro .ev.up .lb{bottom:76px}.pro .ev.dn .lb{top:76px}
+.pro .lb .t{font:600 46px/1.1 var(--serif);color:var(--parch);transition:color .8s}
+.pro .lb .r{font:500 22px var(--mono);letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:12px}
+.pro .lb .tag{font:500 24px var(--mono);letter-spacing:.14em;color:var(--terra2);text-transform:uppercase;margin-top:16px;opacity:0;transition:opacity .8s var(--ease) 1.8s}
+.pro .ev.now .d{background:var(--terra)}
+.pro .ev.now .t{color:var(--terra2)}
+.pro.go .ev.key .d{scale:1.5;background:var(--gold);box-shadow:0 0 0 8px rgba(221,179,95,.18),0 0 34px 8px rgba(221,179,95,.45);transition-delay:1.8s}
+.pro.go .ev.key .t{color:var(--gold);transition-delay:1.8s}
+.pro.go .ev.key .tag{opacity:1}
+.pro-ans{font:600 54px/1.3 var(--serif);text-align:center;margin-top:10px}
+.pro-ans[data-on].on{transition-delay:2.4s}
 
 /* tribunal */
 .tribunal .statement{font-size:96px}
@@ -815,6 +837,14 @@ h2{font:600 84px/1.1 var(--display);letter-spacing:.02em}
     </div>
   </section>
 
+  <!-- intro Ap 14: má interpretação -->
+  <section class="slide center">
+    <div class="kicker rv">Um exemplo</div>
+    <h2 class="rv" style="--i:1;max-width:1400px">Quando lemos a Bíblia errado, ela vira motivo de conflito</h2>
+    <svg class="meander" viewBox="0 0 900 28" preserveAspectRatio="xMinYMid slice"><rect width="900" height="28"/></svg>
+    <div class="note rv" style="--i:3">Apocalipse 14</div>
+  </section>
+
   <!-- 42. Ap 14:9,12 -->
   <section class="slide verse-slide">
     <div class="kicker rv">Apocalipse 14:9, 12 · a marca da besta</div>
@@ -831,6 +861,30 @@ h2{font:600 84px/1.1 var(--display);letter-spacing:.02em}
       <div class="mk end rv" style="--i:2"><div class="a">65</div><div class="d"></div><div class="l">Aposentadoria</div></div>
       <div class="ans" data-on="2">Ainda não. Faltam <b id="anos">45</b> anos.</div>
     </div>
+  </section>
+
+  <!-- linha do tempo profética -->
+  <section class="slide" id="profecia" data-steps="2">
+    <div class="kicker rv">A linha do tempo profética</div>
+    <div class="pro" id="pro">
+      <div class="bar"><div class="fill"></div>
+        <div class="ev up now rv" style="--x:0;--i:1"><div class="tk"></div><div class="d"></div><div class="lb"><div class="t">Hoje</div><div class="r">3 mensagens · Ap 14</div></div></div>
+        <div class="ev dn" style="--x:1" data-on="1"><div class="tk"></div><div class="d"></div><div class="lb"><div class="t">Chuva serôdia</div><div class="r">Joel 2:23</div></div></div>
+        <div class="ev up" style="--x:2" data-on="1"><div class="tk"></div><div class="d"></div><div class="lb"><div class="t">Alto clamor</div><div class="r">Ap 18:1-4</div></div></div>
+        <div class="ev dn key" style="--x:3" data-on="1"><div class="tk"></div><div class="d"></div><div class="lb"><div class="t">Lei dominical</div><div class="r">Ap 13:16-17</div><div class="tag">A prova: selo ou marca</div></div></div>
+        <div class="ev up" style="--x:4" data-on="1"><div class="tk"></div><div class="d"></div><div class="lb"><div class="t">Fim da graça</div><div class="r">Ap 22:11</div></div></div>
+        <div class="ev dn" style="--x:5" data-on="1"><div class="tk"></div><div class="d"></div><div class="lb"><div class="t">Sete pragas</div><div class="r">Ap 16</div></div></div>
+        <div class="ev up" style="--x:6" data-on="1"><div class="tk"></div><div class="d"></div><div class="lb"><div class="t">Volta de Jesus</div><div class="r">1 Ts 4:16-17</div></div></div>
+        <div class="ev dn" style="--x:7" data-on="1"><div class="tk"></div><div class="d"></div><div class="lb"><div class="t">Milênio</div><div class="r">Ap 20:4</div></div></div>
+      </div>
+    </div>
+    <div class="pro-ans" data-on="2">A marca da besta só vem <em class="hl">depois</em> da chuva serôdia e do alto clamor.<br><span style="color:var(--terra2)">Ainda não chegamos lá.</span></div>
+  </section>
+
+  <!-- Ev 234-235 -->
+  <section class="slide verse-slide egw">
+    <div class="kicker rv">Ellen G. White · Evangelismo, p. 234-235</div>
+    <div class="vbox"><blockquote class="verse" data-max="64">“<mark>Ninguém recebeu até agora o sinal da besta.</mark> Ainda não chegou o tempo de prova. Há cristãos verdadeiros em todas as igrejas [...]. Mas quando for expedido o decreto que impõe o sábado espúrio, e <mark>o alto clamor do terceiro anjo</mark> advertir os homens contra a adoração da besta e de sua imagem, será traçada com clareza a linha divisória entre o falso e o verdadeiro. Então os que ainda persistirem na transgressão receberão o sinal da besta.”</blockquote></div>
   </section>
 
   <!-- 44. juízes, mas ainda não -->
@@ -1232,6 +1286,9 @@ hooks.nivel = st => {
     else n.textContent = 45;
   };
 })();
+
+/* ---------- LINHA DO TEMPO PROFÉTICA ---------- */
+hooks.profecia = st => document.getElementById('pro').classList.toggle('go', st >= 2);
 
 /* ---------- reconciliação dos nomes na conclusão ---------- */
 slides.find(s => s.querySelector('#names2')).id = 'conclusao';
